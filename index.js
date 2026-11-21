@@ -81,11 +81,6 @@ async function createRelease(prefix, versionfile, prerelease, alwaysnew) {
         console.log(`- ${asset.id}: ${asset.name} (${asset.state})`);
     }
 
-    // if (!release.assets.some(x => x.name == "LICENSE")) {
-    //     console.log(`[${prefix}] Uploading LICENSE.`);
-    //     await releaseAssetUpload(surrealDBLicense, "LICENSE", null, release.uploadUrl);
-    // }
-
     const promises = [];
     for (const [os, arch] of [
         ["linux", "amd64"],
@@ -109,7 +104,7 @@ async function createRelease(prefix, versionfile, prerelease, alwaysnew) {
 
         console.log(`[${prefix}] Uploading new asset`);
         await releaseAssetUpload(stream, filename, length, release.uploadUrl);
-    } catch (e) { console.error(e); failed = true; } })());
+    } catch (e) { console.error(e.stack || e); failed = true; } })());
     await Promise.all(promises);
     console.log(`[${prefix}] Upload complete.`);
 }
